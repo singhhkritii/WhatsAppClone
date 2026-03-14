@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1021629625421",
+    "project_id": "whatsapp-48d61",
+    "storage_bucket": "whatsapp-48d61.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1021629625421:android:9f92732fc13f6965b15804",
+        "android_client_info": {
+          "package_name": "com.android.whatsapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAf39pKOrJf0RlzvXyzyDzvz5p_Y93hQbo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
