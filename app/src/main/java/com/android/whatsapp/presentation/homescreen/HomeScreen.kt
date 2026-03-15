@@ -48,14 +48,14 @@ fun HomeScreen(
             FloatingActionButton(
                 onClick = { showPopup = true },
                 containerColor = colorResource(R.color.light_green),
-                contentColor = Color.White,
+                contentColor = MaterialTheme.colorScheme.surface,
                 modifier = Modifier.size(65.dp)
             ) {
                 Icon(
                     painter = painterResource(R.drawable.add_chat_icon),
                     contentDescription = null,
                     modifier = Modifier.size(28.dp),
-                    tint = Color.White
+                    tint = MaterialTheme.colorScheme.surface
                 )
             }
         },
@@ -72,7 +72,7 @@ fun HomeScreen(
         Column(
             modifier = Modifier
                 .padding(paddingValues)
-                .background(Color.White)
+                .background(MaterialTheme.colorScheme.surface)
                 .fillMaxSize()
         ) {
 
@@ -85,7 +85,7 @@ fun HomeScreen(
                     TextField(
                         value = searchText,
                         onValueChange = { searchText = it },
-                        placeholder = { Text("Search", color = Color.Gray) },
+                        placeholder = { Text("Search", color = MaterialTheme.colorScheme.onSurfaceVariant) },
                         singleLine = true,
                         modifier = Modifier
                             .align(Alignment.CenterStart)
@@ -115,7 +115,7 @@ fun HomeScreen(
                         }
                     ) {
                         Icon(
-                            painter = painterResource(R.drawable.camera),
+                            painter = painterResource(R.drawable.search),
                             contentDescription = null,
                             modifier = Modifier.size(24.dp)
                         )
@@ -132,7 +132,7 @@ fun HomeScreen(
                         DropdownMenu(
                             expanded = showMenu,
                             onDismissRequest = { showMenu = false },
-                            modifier = Modifier.background(Color.White)
+                            modifier = Modifier.background(MaterialTheme.colorScheme.surface)
                         ) {
 
                             DropdownMenuItem(
@@ -266,7 +266,7 @@ fun AddUserPopup(
         Spacer(modifier = Modifier.height(8.dp))
 
         if (isSearching) {
-            Text("Searching...", color = Color.Gray)
+            Text("Searching...", color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
 
         userFound?.let {
@@ -293,7 +293,7 @@ fun AddUserPopup(
             if (!isSearching) {
                 Text(
                     text = "No User found with this Phone Number",
-                    color = Color.Gray
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }

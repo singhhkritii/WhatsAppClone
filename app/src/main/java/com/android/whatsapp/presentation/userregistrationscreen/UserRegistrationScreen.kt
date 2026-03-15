@@ -28,6 +28,7 @@ import com.android.whatsapp.R
 import com.android.whatsapp.presentation.navigation.Routes
 import com.android.whatsapp.presentation.viewmodels.AuthState
 import com.android.whatsapp.presentation.viewmodels.PhoneAuthViewModel
+import com.android.whatsapp.utils.SessionManager
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -35,7 +36,7 @@ fun UserRegistrationScreen(
     navController: NavController,
     phoneAuthViewModel: PhoneAuthViewModel
 ) {
-
+    val context = LocalContext.current
     val activity = LocalActivity.current as Activity
     val authState by phoneAuthViewModel.authState.collectAsState()
 
@@ -49,7 +50,7 @@ fun UserRegistrationScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White)
+            .background(MaterialTheme.colorScheme.surface)
             .statusBarsPadding()
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -195,7 +196,7 @@ fun UserRegistrationScreen(
                 Text(
                     text = "Send OTP",
                     fontSize = 16.sp,
-                    color = Color.White
+                    color = MaterialTheme.colorScheme.surface
                 )
             }
 
@@ -255,6 +256,7 @@ fun UserRegistrationScreen(
         if (authState is AuthState.Success) {
             Log.d(TAG, "LoginSuccessful")
 
+            SessionManager.setLogin(context)
             phoneAuthViewModel.resetAuthState()
 
             navController.navigate(Routes.UserProfileScreen) {

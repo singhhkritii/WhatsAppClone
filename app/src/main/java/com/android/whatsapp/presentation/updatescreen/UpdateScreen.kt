@@ -46,7 +46,7 @@ fun UpdateScreen(navHostController: NavHostController) {
                 onClick = { },
                 containerColor = colorResource(R.color.light_green),
                 modifier = Modifier.size(65.dp),
-                contentColor = Color.White
+                contentColor = MaterialTheme.colorScheme.surface
             ) {
 
                 Icon(

@@ -7,6 +7,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -56,7 +57,7 @@ fun ChannelItemDesign(channels: Channel) {
                 Text(
                     text = channels.description,
                     fontSize = 14.sp,
-                    color = Color.Gray
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
@@ -65,7 +66,7 @@ fun ChannelItemDesign(channels: Channel) {
             onClick = { isFollowing = !isFollowing },
             colors = ButtonDefaults.buttonColors(
                 containerColor = if (isFollowing) {
-                    Color.Gray
+                    MaterialTheme.colorScheme.onSurfaceVariant
                 }
                 else {
                     colorResource(id = R.color.light_green)

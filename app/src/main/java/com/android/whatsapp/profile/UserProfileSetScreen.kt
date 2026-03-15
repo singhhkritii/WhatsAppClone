@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.*
@@ -88,7 +89,7 @@ fun UserProfileSetScreen(
         Box(
             modifier = Modifier.size(128.dp)
                 .clip(CircleShape)
-                .border(2.dp, color = Color.Gray, shape = CircleShape)
+                .border(2.dp, color = MaterialTheme.colorScheme.onSurfaceVariant, shape = CircleShape)
                 .clickable { imagePickerLauncher.launch("image/*") },
             contentAlignment = Alignment.Center
         ) {

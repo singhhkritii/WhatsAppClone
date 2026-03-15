@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -50,7 +51,7 @@ fun MyStatus() {
             Icon(
                 painter = painterResource(id = R.drawable.baseline_add_24),
                 contentDescription = null,
-                tint = Color.White,
+                tint = MaterialTheme.colorScheme.surface,
                 modifier = Modifier
                     .size(22.dp)
                     .align(Alignment.BottomEnd)
@@ -74,7 +75,7 @@ fun MyStatus() {
 
             Text(
                 text = "Tap to add status update",
-                color = Color.Gray,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontSize = 14.sp
             )
         }
@@ -112,7 +113,7 @@ fun StatusItem(statusData: StatusData) {
             Text(
                 text = statusData.time,
                 fontSize = 14.sp,
-                color = Color.Gray
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
         }

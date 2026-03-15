@@ -16,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -26,16 +27,24 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.android.whatsapp.R
 import com.android.whatsapp.presentation.navigation.Routes
+import com.android.whatsapp.utils.SessionManager
 import kotlinx.coroutines.delay
 
 
 @Composable
 fun SplashScreen(navHostController: NavHostController) {
+    val context = LocalContext.current
 
     LaunchedEffect(Unit) {
-        delay(1000)
-        navHostController.navigate(Routes.WelcomeScreen) {
-            popUpTo<Routes.SplashScreen>{inclusive = true}
+        delay(500)
+        if (SessionManager.isLoggedIn(context)) {
+            navHostController.navigate(Routes.HomeScreen) {
+                popUpTo(Routes.SplashScreen) { inclusive = true }
+            }
+        } else {
+            navHostController.navigate(Routes.WelcomeScreen) {
+                popUpTo(Routes.SplashScreen) { inclusive = true }
+            }
         }
     }
 

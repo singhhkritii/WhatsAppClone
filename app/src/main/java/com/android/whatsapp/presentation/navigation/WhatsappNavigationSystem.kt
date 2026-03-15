@@ -19,7 +19,7 @@ import com.android.whatsapp.presentation.welcomescreen.WelcomeScreen
 import com.android.whatsapp.profile.UserProfileSetScreen
 
 @Composable
-fun WhatsappNavigationSystem() {
+fun WhatsappNavigationSystem(startDestination: Routes) {
 
     val navController = rememberNavController()
 

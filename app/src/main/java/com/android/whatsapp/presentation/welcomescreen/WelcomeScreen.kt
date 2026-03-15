@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -51,7 +52,7 @@ fun WelcomeScreen(navHostController: NavHostController) {
         Spacer(modifier = Modifier.height(24.dp))
         Text(
             text = buildAnnotatedString {
-                withStyle(style = SpanStyle(color = Color.Gray)) {
+                withStyle(style = SpanStyle(color = MaterialTheme.colorScheme.onSurfaceVariant)) {
                     append("Read our ")
                 }
 
@@ -59,7 +60,7 @@ fun WelcomeScreen(navHostController: NavHostController) {
                     append("Privacy Policy ")
                 }
 
-                withStyle(style = SpanStyle(color = Color.Gray)) {
+                withStyle(style = SpanStyle(color = MaterialTheme.colorScheme.onSurfaceVariant)) {
                     append("Tap 'Agree and continue' to accept the ")
                 }
 
@@ -82,7 +83,7 @@ fun WelcomeScreen(navHostController: NavHostController) {
         ) {
             Text(text = "Agree and Continue",
                 fontSize = 16.sp,
-                color = Color.White)
+                color = MaterialTheme.colorScheme.surface)
         }
 
     }

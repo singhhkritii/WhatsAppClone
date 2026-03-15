@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.android.whatsapp.R
+import com.android.whatsapp.presentation.bottomnavigation.BottomNavigation
 import com.android.whatsapp.presentation.components.TopBar
 
 @Composable
@@ -27,6 +28,12 @@ fun CommunitiesScreen(navHostController: NavHostController) {
     Scaffold(
         topBar = {
             TopBar(title = "Communities", showCamera = false)
+        },
+        bottomBar = {
+            BottomNavigation(
+                navHostController = navHostController,
+                selectedItem = 2
+            )
         }
     ) { paddingValues ->
 

@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -54,7 +55,7 @@ fun ChatDesign(
             contentDescription = null,
             modifier = Modifier
                 .size(60.dp)
-                .background(color = Color.Gray)
+                .background(color = MaterialTheme.colorScheme.onSurfaceVariant)
                 .clip(shape = CircleShape),
             contentScale = ContentScale.Crop
         )
@@ -67,13 +68,13 @@ fun ChatDesign(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(text = chatDesignModel.name?: "Unknown", fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                Text(text = chatDesignModel.time?: "--:--", color = Color.Gray)
+                Text(text = chatDesignModel.time?: "--:--", color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
 
             Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = chatDesignModel.message?: "message",
-                color = Color.Gray,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold
             )

@@ -1,6 +1,9 @@
 package com.android.whatsapp.presentation.bottomnavigation
 
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -26,40 +29,61 @@ fun BottomNavigation(
     )
 
     NavigationBar(
-        containerColor = Color.White
+        containerColor = MaterialTheme.colorScheme.surface,
+        tonalElevation = 8.dp,
     ) {
 
         items.forEachIndexed { index, item ->
 
             NavigationBarItem(
+                modifier = Modifier.weight(1f),
                 selected = selectedItem == index,
+
                 onClick = {
 
-                    when (index) {
-                        0 -> navHostController.navigate(Routes.HomeScreen)
-                        1 -> navHostController.navigate(Routes.UpdateScreen)
-                        2 -> navHostController.navigate(Routes.CommunitiesScreen)
-                        3 -> navHostController.navigate(Routes.CallScreen)
+                    val route = when (index) {
+                        0 -> Routes.HomeScreen
+                        1 -> Routes.UpdateScreen
+                        2 -> Routes.CommunitiesScreen
+                        else -> Routes.CallScreen
+                    }
+
+                    navHostController.navigate(route) {
+                        popUpTo(navHostController.graph.startDestinationId)
+                        launchSingleTop = true
                     }
                 },
+
+                icon = {
+                    Icon(
+                        painter = painterResource(
+                            if (selectedItem == index)
+                                item.selectedIcon
+                            else
+                                item.unSelectedIcon
+                        ),
+                        contentDescription = item.name,
+                        modifier = Modifier.size(22.dp),
+                    )
+                },
+
                 label = {
                     Text(
                         text = item.name,
-                        color = if (index == selectedItem) Color.Black else Color.DarkGray
+                        maxLines = 1,
+                        softWrap = false,
+                        color = if (selectedItem == index) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 },
-                icon = {
 
-                    Icon(
-                        painter = painterResource(
-                            if (index == selectedItem) item.selectedIcon
-                            else item.unSelectedIcon
-                        ),
-                        contentDescription = null
-                    )
-                },
+                alwaysShowLabel = true,
+
                 colors = NavigationBarItemDefaults.colors(
-                    indicatorColor = colorResource(R.color.mint_green)
+                    selectedIconColor = MaterialTheme.colorScheme.primary,
+                    unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    selectedTextColor = MaterialTheme.colorScheme.primary,
+                    unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    indicatorColor = colorResource(R.color.mint_green).copy(alpha = 0.3f)
                 )
             )
         }

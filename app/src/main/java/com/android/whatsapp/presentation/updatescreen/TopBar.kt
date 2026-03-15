@@ -55,7 +55,7 @@ fun TopBar(title: String, showCamera: Boolean = true) {
                     Text(
                         text = title,
                         fontSize = 28.sp,
-                        color = Color.Black,
+                        color = MaterialTheme.colorScheme.onSurface,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.padding(start = 12.dp)
                     )
